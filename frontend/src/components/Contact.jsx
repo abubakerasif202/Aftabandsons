@@ -8,7 +8,7 @@ import { IMAGES, SERVICE_OPTIONS, SITE } from "../constants/site";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const initialForm = { name: "", email: "", phone: "", service: "", message: "", botcheck: "" };
-const directContactLinkClass = "group relative flex min-h-20 items-center gap-4 rounded-none border border-[#C0C0C0]/20 bg-[#141414]/60 px-6 py-5 transition-all duration-200 hover:translate-x-1 hover:border-[#D4AF37] hover:bg-[#141414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]";
+const directContactLinkClass = "group relative flex min-h-20 items-center gap-4 rounded-none border border-[#C0C0C0]/20 bg-[#141414]/60 px-6 py-5 transition-all duration-300 hover:translate-x-1.5 hover:border-[#D4AF37] hover:bg-[#141414] hover:shadow-[0_8px_24px_rgba(0,0,0,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]";
 
 const Contact = () => {
   const [form, setForm] = useState(initialForm);
@@ -21,6 +21,12 @@ const Contact = () => {
     setForm((current) => ({ ...current, [key]: event.target.value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
     setSubmitError("");
+    if (status === "sent") setStatus("idle");
+  };
+
+  const selectService = (serviceName) => {
+    setForm((current) => ({ ...current, service: serviceName }));
+    setErrors((current) => ({ ...current, service: undefined }));
     if (status === "sent") setStatus("idle");
   };
 
@@ -117,7 +123,25 @@ const Contact = () => {
             <h2 data-testid="contact-heading" className="font-display text-5xl tracking-wide text-white uppercase sm:text-6xl">Let&apos;s Move Your Freight</h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-[#A1A1AA]">Tell us what you need moved, where it is going and when you need it transported.</p>
 
-            <form data-testid="quote-form" onSubmit={onSubmit} noValidate className="mt-10 space-y-6">
+            {/* Quick Service Selection Pills */}
+            <div className="mt-8 flex flex-wrap gap-2">
+              {SERVICE_OPTIONS.slice(0, 4).map((serviceName) => (
+                <button
+                  type="button"
+                  key={serviceName}
+                  onClick={() => selectService(serviceName)}
+                  className={`border px-3 py-1.5 text-xs font-bold tracking-wider uppercase transition-all duration-200 ${
+                    form.service === serviceName
+                      ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37]"
+                      : "border-[#C0C0C0]/20 bg-[#0A0A0A] text-[#C0C0C0] hover:border-[#D4AF37]/50 hover:text-white"
+                  }`}
+                >
+                  {serviceName}
+                </button>
+              ))}
+            </div>
+
+            <form data-testid="quote-form" onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
               <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                 <Label htmlFor="quote-botcheck">Website</Label>
                 <Input id="quote-botcheck" name="botcheck" value={form.botcheck} onChange={updateField("botcheck")} tabIndex={-1} autoComplete="off" />
@@ -169,7 +193,16 @@ const Contact = () => {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="flex h-full flex-col justify-center border border-[#C0C0C0]/15 bg-[#0A0A0A] p-8 shadow-[0_12px_40px_rgba(0,0,0,0.6)] sm:p-12">
+            <div className="relative flex h-full flex-col justify-center border border-[#C0C0C0]/15 bg-[#0A0A0A] p-8 shadow-[0_16px_48px_rgba(0,0,0,0.7)] sm:p-12">
+              <div className="corner-bracket-tl" />
+              <div className="corner-bracket-br" />
+              <div className="flex items-center gap-2 mb-3">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="animate-radar-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D4AF37]" />
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.25em] text-[#D4AF37] uppercase">Direct Dispatch Active</span>
+              </div>
               <h3 className="font-display text-3xl tracking-wider text-white uppercase">Prefer to Talk?</h3>
               <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">Call, WhatsApp or email us directly about your freight requirements.</p>
               <div className="mt-10 space-y-4">

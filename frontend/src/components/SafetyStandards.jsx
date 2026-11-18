@@ -49,26 +49,34 @@ const SafetyStandards = () => {
               <Reveal key={pillar.id} delay={i * 0.1} className="h-full">
                 <div
                   data-testid={`safety-pillar-${pillar.id}`}
-                  className="group relative flex h-full flex-col rounded-none border border-[#C0C0C0]/15 bg-[#141414] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.8)]"
+                  className="group relative flex h-full flex-col rounded-none border border-[#C0C0C0]/15 bg-[#141414] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#D4AF37]/60 hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]"
                 >
+                  <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
+
                   {/* Top 2px colored indicator border */}
                   <div
-                    className="absolute top-0 inset-x-0 h-[2px]"
+                    className="absolute top-0 inset-x-0 h-[2px] transition-all duration-300 group-hover:h-[3px]"
                     style={{ backgroundColor: pillar.accent }}
                     aria-hidden="true"
                   />
 
-                  {/* Icon container */}
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center border border-[#C0C0C0]/15 bg-[#0A0A0A] transition-colors duration-300 group-hover:border-[#C0C0C0]/30">
-                    <IconComponent
-                      className="h-6 w-6"
-                      style={{ color: pillar.accent }}
-                      aria-hidden="true"
-                    />
+                  {/* Top Header with Icon and Protocol Number */}
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center border border-[#C0C0C0]/15 bg-[#0A0A0A] transition-all duration-300 group-hover:border-[#C0C0C0]/40 group-hover:scale-105">
+                      <IconComponent
+                        className="h-6 w-6 transition-transform duration-300 group-hover:scale-110"
+                        style={{ color: pillar.accent }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span className="font-mono text-[10px] font-bold tracking-widest text-[#A1A1AA]/60 uppercase">
+                      STANDARDS 0{i + 1}
+                    </span>
                   </div>
 
                   {/* Pillar title */}
-                  <h3 className="font-display text-xl sm:text-2xl tracking-wide text-white uppercase">
+                  <h3 className="font-display text-xl sm:text-2xl tracking-wide text-white uppercase group-hover:text-white transition-colors">
                     {pillar.title}
                   </h3>
 

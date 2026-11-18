@@ -188,8 +188,10 @@ const Hero = () => {
           {HERO_ATTRIBUTES.map(({ icon: Icon, title, detail }) => (
             <li
               key={title}
-              className="group relative flex flex-col justify-center rounded-none border-l-2 border-l-[#C81010] border-y border-r border-[#C0C0C0]/15 bg-[#0A0A0A]/80 p-4 sm:p-5 backdrop-blur-md transition-all duration-200 hover:border-l-[#D4AF37] hover:border-[#D4AF37]/40"
+              className="group relative flex flex-col justify-center rounded-none border-l-2 border-l-[#C81010] border-y border-r border-[#C0C0C0]/15 bg-[#0A0A0A]/85 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-l-[#D4AF37] hover:border-[#D4AF37]/50 hover:bg-[#141414]"
             >
+              <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-center gap-2.5">
                 <Icon
                   className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:scale-110"
@@ -211,7 +213,7 @@ const Hero = () => {
         {/* Subtle Scroll Cue */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
+          animate={{ opacity: 0.7 }}
           transition={{ duration: 1, delay: 1.2 }}
           className="mt-10 hidden sm:flex items-center gap-2 text-xs font-semibold tracking-widest text-[#A1A1AA] uppercase"
         >
@@ -224,6 +226,35 @@ const Hero = () => {
             <ChevronDown className="h-4 w-4 animate-bounce text-[#D4AF37]" />
           </a>
         </motion.div>
+      </div>
+
+      {/* Live Highway Telemetry Marquee Banner */}
+      <div className="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-[#C0C0C0]/15 bg-[#070707]/90 py-2.5 backdrop-blur-md">
+        <div className="animate-marquee flex items-center whitespace-nowrap text-[11px] font-bold tracking-[0.25em] text-[#C0C0C0] uppercase select-none">
+          {[1, 2].map((group) => (
+            <div key={group} className="flex items-center gap-8 px-4">
+              <span className="flex items-center gap-2 text-[#D4AF37]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                AUSTRALIAN ROAD LINEHAUL
+              </span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span>HUME HIGHWAY (M31) LINEHAUL</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span className="text-white">PACIFIC HIGHWAY (M1) CORRIDOR</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span>WESTERN HIGHWAY (A8) TRANSIT</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span className="text-[#C81010]">B-DOUBLE HIGHWAY CAPACITY</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span>DIRECT LINE DISPATCH</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span className="text-[#D4AF37]">PRE-TRIP SAFETY AUDITED</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+              <span>SYDNEY • MELBOURNE • BRISBANE • ADELAIDE</span>
+              <span className="text-[#C0C0C0]/30">•</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

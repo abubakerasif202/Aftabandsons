@@ -65,6 +65,22 @@ const Signature = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-8 h-1 bg-[#C81010]"
         />
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.55 }}
+          className="mt-10"
+        >
+          <a
+            href="#contact"
+            className="btn-shine-overlay group inline-flex items-center gap-3 border border-[#D4AF37]/50 bg-[#0A0A0A]/80 px-7 py-3.5 font-display text-lg tracking-[0.14em] text-[#D4AF37] uppercase backdrop-blur-md transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A0A0A] hover:shadow-[0_0_30px_rgba(212,175,55,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+          >
+            <span>Discuss Commercial Linehaul</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        </motion.div>
       </div>
     </section>
   );

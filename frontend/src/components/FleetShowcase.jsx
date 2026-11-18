@@ -1,8 +1,35 @@
-import { Wrench, CheckCircle2, Route } from "lucide-react";
+import { useState } from "react";
+import { Wrench, CheckCircle2, Route, Info } from "lucide-react";
 import Reveal from "./motion/Reveal";
 import { FLEET_SPECS, IMAGES } from "../constants/site";
 
+const CHASSIS_HOTSPOTS = [
+  {
+    id: "turntable",
+    label: "Turntable & Coupling",
+    detail: "Heavy-duty locking jaws and fifth-wheel assembly",
+    top: "38%",
+    left: "28%",
+  },
+  {
+    id: "pneumatics",
+    label: "Pneumatics & Air Brakes",
+    detail: "Dual-circuit air lines and emergency brake chambers",
+    top: "54%",
+    left: "52%",
+  },
+  {
+    id: "chassis",
+    label: "Heavy-Spec Frame",
+    detail: "High-tensile steel rail engineered for B-double linehaul",
+    top: "40%",
+    left: "75%",
+  },
+];
+
 const FleetShowcase = () => {
+  const [activeHotspot, setActiveHotspot] = useState(null);
+
   return (
     <section
       id="fleet"
@@ -35,6 +62,9 @@ const FleetShowcase = () => {
               data-testid="fleet-chassis-card"
               className="group relative flex-1 min-h-[480px] lg:min-h-[560px] flex flex-col justify-end overflow-hidden rounded-none border border-[#C0C0C0]/15 bg-[#141414]"
             >
+              <div className="corner-bracket-tl" />
+              <div className="corner-bracket-br" />
+
               {/* Top Accent Bar */}
               <div className="absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-[#C81010] via-[#D4AF37] to-[#C81010]" />
 
@@ -51,6 +81,50 @@ const FleetShowcase = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/20" />
                 <div className="absolute inset-0 bg-[#0A0A0A]/30" />
+              </div>
+
+              {/* Interactive Telemetry Hotspot Beacons on Chassis */}
+              <div className="absolute inset-0 z-20 pointer-events-none">
+                {CHASSIS_HOTSPOTS.map((hotspot) => {
+                  const isActive = activeHotspot === hotspot.id;
+                  return (
+                    <div
+                      key={hotspot.id}
+                      style={{ top: hotspot.top, left: hotspot.left }}
+                      className="absolute pointer-events-auto transform -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActiveHotspot(isActive ? null : hotspot.id)}
+                        onMouseEnter={() => setActiveHotspot(hotspot.id)}
+                        onMouseLeave={() => setActiveHotspot(null)}
+                        aria-label={`Inspect ${hotspot.label}`}
+                        className="group/beacon relative flex h-7 w-7 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                      >
+                        <span className="animate-hotspot-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-60" />
+                        <span className="relative flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white bg-[#D4AF37] shadow-[0_0_12px_#D4AF37]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" />
+                        </span>
+                      </button>
+
+                      {/* Tooltip HUD Readout */}
+                      {isActive && (
+                        <div className="absolute bottom-8 left-1/2 z-30 w-52 sm:w-60 -translate-x-1/2 border border-[#D4AF37] bg-[#0A0A0A]/95 p-3 shadow-[0_8px_24px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                          <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
+                            <Info className="h-3 w-3" />
+                            <span>Telemetry Check</span>
+                          </div>
+                          <p className="mt-1 text-xs font-bold text-white uppercase tracking-wider">
+                            {hotspot.label}
+                          </p>
+                          <p className="mt-1 text-[11px] text-[#A1A1AA] leading-snug">
+                            {hotspot.detail}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Spotlight Content Overlay */}
@@ -77,10 +151,10 @@ const FleetShowcase = () => {
                   {FLEET_SPECS.chassis.specs.map((spec) => (
                     <div
                       key={spec.label}
-                      className="bg-[#0A0A0A]/80 backdrop-blur-sm p-3.5 border border-[#C0C0C0]/15"
+                      className="group/spec bg-[#0A0A0A]/85 backdrop-blur-sm p-3.5 border border-[#C0C0C0]/15 transition-all duration-200 hover:border-[#D4AF37]/50 hover:bg-[#141414]"
                       data-testid={`spec-${spec.label.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA]">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#A1A1AA] group-hover/spec:text-[#D4AF37] transition-colors">
                         {spec.label}
                       </span>
                       <span className="mt-1 block text-xs sm:text-sm font-semibold text-white tracking-wide">
@@ -99,19 +173,21 @@ const FleetShowcase = () => {
             <Reveal delay={0.2} className="flex-1 flex flex-col">
               <div
                 data-testid="fleet-inspection-card"
-                className="group relative flex-1 bg-[#141414] p-6 sm:p-8 border border-[#C0C0C0]/15 rounded-none transition-all duration-300 hover:border-[#D4AF37]/50 hover:shadow-[0_12px_30px_rgba(0,0,0,0.8)] flex flex-col justify-between"
+                className="group relative flex-1 bg-[#141414] p-6 sm:p-8 border border-[#C0C0C0]/15 rounded-none transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)] flex flex-col justify-between"
               >
+                <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-transparent transition-colors duration-300 group-hover:bg-[#D4AF37]" />
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF37]">
                       {FLEET_SPECS.inspection.badge}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center border border-[#D4AF37]/30 bg-[#0A0A0A] text-[#D4AF37]">
+                    <div className="flex h-9 w-9 items-center justify-center border border-[#D4AF37]/30 bg-[#0A0A0A] text-[#D4AF37] group-hover:border-[#D4AF37] transition-colors">
                       <Wrench className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl tracking-wider text-white uppercase">
+                  <h3 className="mt-4 font-display text-2xl tracking-wider text-white uppercase group-hover:text-[#D4AF37] transition-colors">
                     {FLEET_SPECS.inspection.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
@@ -123,10 +199,10 @@ const FleetShowcase = () => {
                   {FLEET_SPECS.inspection.items.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-xs sm:text-sm text-[#C0C0C0] leading-snug"
+                      className="group/item flex items-start gap-3 text-xs sm:text-sm text-[#C0C0C0] leading-snug transition-colors hover:text-white"
                     >
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37] group-hover/item:scale-110 transition-transform"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -140,19 +216,21 @@ const FleetShowcase = () => {
             <Reveal delay={0.3} className="flex-1 flex flex-col">
               <div
                 data-testid="fleet-discipline-card"
-                className="group relative flex-1 bg-[#141414] p-6 sm:p-8 border border-[#C0C0C0]/15 rounded-none transition-all duration-300 hover:border-[#C81010]/60 hover:shadow-[0_12px_30px_rgba(0,0,0,0.8)] flex flex-col justify-between"
+                className="group relative flex-1 bg-[#141414] p-6 sm:p-8 border border-[#C0C0C0]/15 rounded-none transition-all duration-300 hover:border-[#C81010]/70 hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)] flex flex-col justify-between"
               >
+                <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-transparent transition-colors duration-300 group-hover:bg-[#C81010]" />
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#C81010]">
                       {FLEET_SPECS.discipline.badge}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center border border-[#C81010]/30 bg-[#0A0A0A] text-[#C81010]">
+                    <div className="flex h-9 w-9 items-center justify-center border border-[#C81010]/30 bg-[#0A0A0A] text-[#C81010] group-hover:border-[#C81010] transition-colors">
                       <Route className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl tracking-wider text-white uppercase">
+                  <h3 className="mt-4 font-display text-2xl tracking-wider text-white uppercase group-hover:text-[#C81010] transition-colors">
                     {FLEET_SPECS.discipline.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
@@ -164,10 +242,10 @@ const FleetShowcase = () => {
                   {FLEET_SPECS.discipline.items.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-xs sm:text-sm text-[#C0C0C0] leading-snug"
+                      className="group/item flex items-start gap-3 text-xs sm:text-sm text-[#C0C0C0] leading-snug transition-colors hover:text-white"
                     >
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#C81010]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#C81010] group-hover/item:scale-110 transition-transform"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

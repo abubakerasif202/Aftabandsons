@@ -52,12 +52,59 @@
     }
 }
 
+@keyframes marquee-scroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes hotspot-ping {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes scanline-glow {
+    0%, 100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
 .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;
 }
 
 .animate-radar-ping {
     animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+    will-change: transform;
+}
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+.animate-hotspot-ping {
+    animation: hotspot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Hover shine utility for primary CTA buttons */
@@ -75,7 +122,7 @@
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.22),
         transparent
     );
     transform: skewX(-20deg);
@@ -84,6 +131,66 @@
 }
 .btn-shine-overlay:hover::after {
     animation: shine-sweep 0.75s ease-out;
+}
+
+/* Industrial Corner Brackets */
+.corner-bracket-tl {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid #d4af37;
+    border-left: 2px solid #d4af37;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.85;
+}
+.corner-bracket-br {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    border-bottom: 2px solid #d4af37;
+    border-right: 2px solid #d4af37;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.85;
+}
+
+.corner-bracket-tr {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid #c81010;
+    border-right: 2px solid #c81010;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.85;
+}
+
+.corner-bracket-bl {
+    position: absolute;
+    bottom: -1px;
+    left: -1px;
+    width: 9px;
+    height: 9px;
+    border-bottom: 2px solid #c81010;
+    border-left: 2px solid #c81010;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.85;
+}
+
+/* Tactical Crosshair watermark */
+.tactical-grid {
+    background-image: 
+        linear-gradient(to right, rgba(192, 192, 192, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(192, 192, 192, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
 }
 
 /* Card lift and border highlight */
@@ -95,15 +202,20 @@
 }
 .industrial-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(212, 175, 55, 0.4);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .animate-pulse-glow,
     .animate-radar-ping,
+    .animate-marquee,
+    .animate-hotspot-ping,
     .btn-shine-overlay:hover::after {
         animation: none !important;
+    }
+    .animate-marquee {
+        transform: none !important;
     }
     .industrial-card:hover {
         transform: none !important;

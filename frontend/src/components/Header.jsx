@@ -84,16 +84,19 @@ const Header = () => {
       data-testid="site-header"
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#C0C0C0]/15 bg-[#0A0A0A]/95 shadow-[0_4px_25px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          ? "border-b border-[#C0C0C0]/15 bg-[#0A0A0A]/95 shadow-[0_4px_30px_rgba(0,0,0,0.85)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {/* Subtle top brand hairline */}
+      <div className={`h-[2px] w-full transition-opacity duration-300 ${scrolled ? "opacity-100 bg-gradient-to-r from-[#C81010] via-[#D4AF37] to-[#C81010]" : "opacity-0"}`} />
+
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo />
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-8 xl:flex"
+          className="hidden items-center gap-7 lg:gap-8 xl:flex"
           data-testid="nav-desktop"
         >
           {NAV.map((item) => {
@@ -120,10 +123,20 @@ const Header = () => {
               </a>
             );
           })}
+
+          {/* Operational live status indicator */}
+          <div className="hidden 2xl:flex items-center gap-2 border border-[#D4AF37]/30 bg-[#141414]/90 px-3 py-1.5 text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase select-none">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="animate-radar-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D4AF37]" />
+            </span>
+            <span>Direct Linehaul</span>
+          </div>
+
           <a
             href="#contact"
             data-testid="nav-quote-button"
-            className="btn-shine-overlay group flex items-center gap-2 bg-[#C81010] px-6 py-3 font-display text-lg tracking-[0.12em] text-white uppercase transition-all duration-200 hover:bg-[#A00D0D] hover:shadow-[0_0_20px_rgba(200,16,16,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+            className="btn-shine-overlay group relative flex items-center gap-2 bg-[#C81010] px-6 py-3 font-display text-lg tracking-[0.12em] text-white uppercase transition-all duration-200 hover:bg-[#A00D0D] hover:shadow-[0_0_24px_rgba(200,16,16,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
           >
             Request a Quote
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -149,7 +162,9 @@ const Header = () => {
               <SheetDescription className="sr-only">
                 Use the navigation links to browse Aftab &amp; Sons Transport.
               </SheetDescription>
-              <div className="flex h-full flex-col px-8 pt-20">
+              <div className="relative flex h-full flex-col px-8 pt-20">
+                <div className="corner-bracket-tl" />
+                <div className="corner-bracket-br" />
                 {NAV.map((item) => {
                   const sectionId = item.href.replace("#", "");
                   const isActive = activeSection === sectionId;

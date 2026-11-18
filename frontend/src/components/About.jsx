@@ -45,12 +45,13 @@ const About = () => (
           </p>
           <div className="mt-10 flex flex-wrap gap-2.5 sm:gap-3 border-t border-[#C0C0C0]/15 pt-8">
             {["Truck Transport", "B-Double Freight", "Local Deliveries", "Interstate Freight"].map((word) => (
-              <span
+              <a
                 key={word}
-                className="border border-[#C0C0C0]/15 bg-[#141414] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.2em] text-[#C0C0C0] uppercase transition-all duration-200 hover:border-[#D4AF37]/50 hover:text-white"
+                href="#contact"
+                className="border border-[#C0C0C0]/15 bg-[#141414] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.2em] text-[#C0C0C0] uppercase transition-all duration-300 hover:border-[#D4AF37] hover:text-white hover:bg-[#0A0A0A] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
               >
                 {word}
-              </span>
+              </a>
             ))}
           </div>
         </Reveal>
@@ -60,9 +61,12 @@ const About = () => (
             <Reveal key={owner.name} delay={0.15 + i * 0.15} className={i === 1 ? "sm:mt-12" : ""}>
               <figure
                 data-testid={`about-owner-${i + 1}`}
-                className="group relative border border-[#C0C0C0]/15 bg-[#141414] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-[0_12px_30px_rgba(0,0,0,0.8)]"
+                className="group relative border border-[#C0C0C0]/15 bg-[#141414] transition-all duration-300 hover:-translate-y-2 hover:border-[#D4AF37]/60 hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]"
               >
-                <div className="overflow-hidden">
+                <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                <div className="overflow-hidden relative">
                   <img
                     src={owner.image}
                     alt={owner.alt}
@@ -73,6 +77,7 @@ const About = () => (
                     sizes="(min-width: 1024px) 25vw, 50vw"
                     className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-60" />
                 </div>
                 <figcaption className="border-t border-[#C0C0C0]/15 bg-[#0A0A0A] p-3 sm:px-5 sm:py-4">
                   <span className="block text-xs sm:text-sm font-bold text-white transition-colors group-hover:text-[#D4AF37]">

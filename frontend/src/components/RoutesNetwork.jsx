@@ -79,19 +79,21 @@ const RoutesNetwork = () => {
                       onFocus={() => setActiveRouteId(route.id)}
                       onBlur={() => setActiveRouteId(null)}
                       tabIndex={0}
-                      className={`group relative border p-5 sm:p-6 transition-all duration-200 outline-none rounded-none cursor-pointer ${
+                      className={`group relative border p-5 sm:p-6 transition-all duration-300 outline-none rounded-none cursor-pointer ${
                         isActive
-                          ? "border-[#D4AF37] bg-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
-                          : "border-[#C0C0C0]/15 bg-[#141414] hover:border-[#D4AF37]/60"
+                          ? "border-[#D4AF37] bg-[#141414] shadow-[0_12px_32px_rgba(0,0,0,0.8)] -translate-y-1"
+                          : "border-[#C0C0C0]/15 bg-[#141414] hover:border-[#D4AF37]/60 hover:-translate-y-0.5"
                       } focus-visible:ring-2 focus-visible:ring-[#D4AF37]`}
                     >
+                      <div className="corner-bracket-tl opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="corner-bracket-br opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center gap-2.5 mb-2">
                             {/* Status indicator dot */}
                             <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
                               <span
-                                className={`inline-block h-2 w-2 rounded-full ${dotColor}`}
+                                className={`inline-block h-2 w-2 rounded-full ${dotColor} ${isActive ? "animate-ping" : ""}`}
                                 aria-hidden="true"
                               />
                               {route.status}
@@ -116,7 +118,7 @@ const RoutesNetwork = () => {
                         </div>
 
                         <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center border border-[#C0C0C0]/20 bg-[#0A0A0A] text-[#D4AF37] group-hover:border-[#D4AF37] transition-colors">
-                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                         </div>
                       </div>
                     </div>
@@ -132,8 +134,11 @@ const RoutesNetwork = () => {
               <div
                 ref={visualRef}
                 data-testid="routes-visualizer"
-                className="relative border border-[#C0C0C0]/15 bg-[#141414] p-6 sm:p-8 lg:p-10 shadow-[0_16px_40px_rgba(0,0,0,0.7)] rounded-none"
+                className="relative border border-[#C0C0C0]/15 bg-[#141414] p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] rounded-none"
               >
+                <div className="corner-bracket-tl" />
+                <div className="corner-bracket-br" />
+
                 {/* Visualizer Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C0C0C0]/15 pb-4">
                   <div className="flex items-center gap-2.5">
@@ -150,7 +155,7 @@ const RoutesNetwork = () => {
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 border border-[#D4AF37]/30 bg-[#0A0A0A] px-2.5 py-1 text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
                     Direct Linehaul
                   </span>
                 </div>
