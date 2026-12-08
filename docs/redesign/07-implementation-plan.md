@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: **approved 2026-12-08 and implemented** on `feat/cinematic-freight-experience`. `vercel.json`, domain and production deployment are not approved. Results: `10` and `11`.
+Status: **approved 2026-12-08 and implemented** on `feat/cinematic-freight-experience`. Merge, `vercel.json` headers and the `www` primary domain were approved afterwards. Results: `10` and `11`.
 
 ## Constraints
 

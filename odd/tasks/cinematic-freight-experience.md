@@ -36,3 +36,4 @@ Runner: `yarn test --watchAll=false --runInBand` and `yarn build` in `frontend/`
 - L3: T3 also builds storyboard scene 02 (scale of Australia). Shared classes: scene-wrap, type-*, btn-*; colours carbon, graphite, gold, brand, silver, snow, steel, danger. Writers do not edit site.js, index.css, tailwind config or App.js.
 - L4: route and safety copy still carries claims awaiting owner confirmation (docs/redesign/07); unchanged.
 - L5: verifier blocker (S3, short screens) fixed in e53d9f2 and rechecked in a browser. Branch assess: medium, review not due. Risk: item 6 (layout and map accuracy have no automated check).
+- L6: owner: "merge and change vercal". Approves merge, vercel.json headers and www as primary domain. Rollback deployment dpl_4RVK9EQa6ig9H4heiKFGoHH86dU4. Risk: item 5.

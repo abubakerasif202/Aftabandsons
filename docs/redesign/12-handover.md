@@ -13,8 +13,7 @@ Hero (intro overlay and marquee removed), services spreads, inspection stage, Au
 
 ## Later, with separate approval
 
-- Make `www` the primary domain (canonical mismatch).
-- Cache and security headers in `vercel.json` (see `07`).
+- Headers and the `www` primary domain were approved and applied at merge.
 - Real photos and video; a licensed 3D model (`06`).
 
 ## Release and rollback
