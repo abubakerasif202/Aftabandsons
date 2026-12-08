@@ -111,6 +111,21 @@ describe("header and navigation", () => {
   });
 });
 
+describe("illustrative imagery", () => {
+  test("no section describes illustrative photography as the company's own vehicles", () => {
+    render(<App />);
+
+    const photos = Array.from(document.querySelectorAll("img")).filter((img) =>
+      /hero-bdouble|service-|fleet-/.test(img.getAttribute("src") || ""),
+    );
+
+    expect(photos.length).toBeGreaterThan(0);
+    photos.forEach((img) => {
+      expect(img.getAttribute("alt")).toMatch(/^(Illustrative|$)/);
+    });
+  });
+});
+
 describe("hero and services", () => {
   test("renders the hero section with radar beacon, headlines, CTAs, and capability badges", () => {
     render(<Hero />);

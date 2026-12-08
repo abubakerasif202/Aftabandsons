@@ -41,7 +41,7 @@ const Services = ({ onSelectService }) => (
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={service.image}
-                  alt={`Aftab & Sons Transport — ${service.title}`}
+                  alt={`Illustrative photograph for ${service.title}`}
                   loading="lazy"
                   decoding="async"
                   width="1200"

@@ -72,7 +72,7 @@ const FleetShowcase = () => {
               <div className="absolute inset-0">
                 <img
                   src={IMAGES.chassis || "/assets/fleet-chassis-engineering.webp"}
-                  alt="Aftab & Sons Heavy Chassis Linehaul Engineering"
+                  alt="Illustrative prime mover chassis, coupling and axles"
                   loading="lazy"
                   decoding="async"
                   width="1376"

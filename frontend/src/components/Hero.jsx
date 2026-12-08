@@ -46,7 +46,7 @@ const Hero = () => {
             <source srcSet={IMAGES.hero} type="image/webp" />
             <img
               src={IMAGES.heroJpg || IMAGES.hero}
-              alt="Aftab & Sons Transport B-double convoy on an Australian highway at sunset"
+              alt="Illustrative B-double on an outback highway at sunset"
               width="1376"
               height="768"
               className="h-full w-full object-cover object-center"
