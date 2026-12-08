@@ -193,3 +193,32 @@ export const FLEET_SPECS = {
     ],
   },
 };
+
+// Subjects shown on the illustrative inspection stage. Descriptions say what the
+// equipment is; they make no claim about company practice.
+// x/y are percentage positions on IMAGES.chassis.
+export const INSPECTION_SUBJECTS = [
+  { id: "coupling", title: "Coupling and turntable", description: "The connection that carries and pivots the trailer on the prime mover.", x: 56, y: 44 },
+  { id: "air-brakes", title: "Air brakes", description: "Air lines and chambers that operate the brakes across the combination.", x: 40, y: 60 },
+  { id: "tyres", title: "Tyres", description: "The contact between the vehicle and the road; tread and pressure matter.", x: 70, y: 74 },
+  { id: "trailer-configurations", title: "Trailer configurations", description: "Single trailer and B-double combinations suit different freight volumes.", x: 82, y: 32 },
+  { id: "load-restraint", title: "Load restraint", description: "Straps, curtains and tensioners that hold freight in place in transit.", x: 68, y: 22 },
+  { id: "maintenance", title: "Maintenance", description: "Mechanical upkeep of the chassis, suspension and running gear.", x: 26, y: 68 },
+  { id: "highway-transit", title: "Highway transit discipline", description: "Planned routes, rest and attention on long-distance runs.", x: 16, y: 38 },
+];
+
+// City coordinates for the route map. Project them with the same function used
+// for the coastline so they sit correctly on it.
+export const ROUTE_HUBS = {
+  melbourne: { name: "Melbourne", lat: -37.8136, lon: 144.9631 },
+  sydney: { name: "Sydney", lat: -33.8688, lon: 151.2093 },
+  brisbane: { name: "Brisbane", lat: -27.4698, lon: 153.0251 },
+  adelaide: { name: "Adelaide", lat: -34.9285, lon: 138.6007 },
+};
+
+// Hub pairs per ROUTES id. "regional-custom" has no fixed line.
+export const ROUTE_LINKS = {
+  "melbourne-sydney": ["melbourne", "sydney"],
+  "sydney-brisbane": ["sydney", "brisbane"],
+  "melbourne-adelaide": ["melbourne", "adelaide"],
+};

@@ -15,6 +15,14 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
+        carbon: '#0A0A0A',
+        graphite: '#141414',
+        gold: '#D4AF37',
+        brand: { DEFAULT: '#C81010', hover: '#A00D0D' },
+        silver: '#C0C0C0',
+        snow: '#F5F5F5',
+        steel: '#A1A1AA',
+        danger: '#FF6464',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

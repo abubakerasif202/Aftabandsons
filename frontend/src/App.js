@@ -11,7 +11,6 @@ import Signature from "@/components/Signature";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import MobileActions from "@/components/MobileActions";
-import OpeningIntro from "@/components/OpeningIntro";
 
 const LandingPage = () => {
   const [selectedService, setSelectedService] = useState(null);
@@ -37,7 +36,6 @@ const LandingPage = () => {
 function App() {
   return (
     <div className="App grain">
-      <OpeningIntro />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
