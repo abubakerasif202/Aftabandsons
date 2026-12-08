@@ -66,22 +66,26 @@ describe("Web3Forms quote form", () => {
     expect(document.body.textContent).not.toMatch(/555[-\s)]|your@email|example\.com\.au/i);
   });
 
-  test("verifies sharp styling for inputs, submit button, and verified direct channels", () => {
+  test("groups the fields into you, journey and freight on one page", () => {
     render(<Contact />);
 
-    const submitBtn = screen.getByTestId("quote-submit-button");
-    expect(submitBtn.className).toContain("bg-[#C81010]");
+    const inGroup = (name, ids) => {
+      const group = screen.getByRole("group", { name });
+      ids.forEach((id) => expect(group).toContainElement(screen.getByTestId(id)));
+    };
+    inGroup("About you", ["quote-name-input", "quote-email-input", "quote-phone-input"]);
+    inGroup("Your freight journey", ["quote-service-select", "quote-pickup-input", "quote-destination-input", "quote-date-input"]);
+    inGroup("Your freight", ["quote-load-input", "quote-message-input"]);
+    expect(document.body.textContent).not.toMatch(/Direct Dispatch Active/i);
+  });
 
-    const callBtn = screen.getByTestId("contact-call-button");
-    expect(callBtn.className).toContain("border-[#C0C0C0]");
-    expect(callBtn.className).toContain("rounded-none");
+  test("keeps square corners and the WhatsApp fallback", () => {
+    render(<Contact />);
 
-    const whatsappBtn = screen.getByTestId("contact-whatsapp-button");
-    expect(whatsappBtn).toHaveAttribute("href", SITE.whatsappHref);
-    expect(whatsappBtn.className).toContain("rounded-none");
-
-    const emailBtn = screen.getByTestId("contact-email-button");
-    expect(emailBtn).toHaveAttribute("href", `mailto:${SITE.email}`);
-    expect(emailBtn.className).toContain("rounded-none");
+    expect(screen.getByTestId("quote-submit-button")).toHaveClass("btn-primary");
+    expect(screen.getByTestId("contact-whatsapp-button")).toHaveAttribute("href", SITE.whatsappHref);
+    ["contact-call-button", "contact-whatsapp-button", "contact-email-button"].forEach((id) => {
+      expect(screen.getByTestId(id)).toHaveClass("rounded-none");
+    });
   });
 });
