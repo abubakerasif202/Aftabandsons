@@ -35,6 +35,14 @@ const REQUIRED_TEXT = [
   "Sydney <-> Brisbane",
   "Melbourne <-> Adelaide",
   "Regional & Custom",
+  "Engineered for the Long Haul",
+  "Coupling and turntable",
+  "Foundations of Reliability",
+  "On Every Road, Australia Keeps Moving",
+  "Muhammad Samar Aftab",
+  "Muhammad Umer Aftab",
+  "Let's Move Your Freight",
+  "admin@aftabandsons.com.au",
 ];
 
 const source = fs.readFileSync(path.resolve(__dirname, "..", "src", "constants", "site.js"), "utf8");

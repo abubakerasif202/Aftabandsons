@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
-import { FLEET_SPECS, NAV, ROUTES, SAFETY_PILLARS, SITE } from "./constants/site";
+import { NAV, ROUTES, SAFETY_PILLARS, SITE } from "./constants/site";
 
 describe("illustrative imagery", () => {
   test("no section describes illustrative photography as the company's own vehicles", () => {
@@ -61,14 +61,6 @@ describe("central data constants", () => {
       expect(pillar.description).toBeTruthy();
       expect(Boolean(pillar.icon || pillar.accent)).toBe(true);
     });
-  });
-
-  test("verifies FLEET_SPECS has chassis and inspection specifications from Stitch design", () => {
-    expect(FLEET_SPECS).toBeDefined();
-    expect(FLEET_SPECS.chassis).toBeDefined();
-    expect(FLEET_SPECS.chassis.title).toBeTruthy();
-    expect(FLEET_SPECS.inspection).toBeDefined();
-    expect(FLEET_SPECS.inspection.title).toBeTruthy();
   });
 
   test("verifies NAV has anchors: #home, #services, #fleet, #routes, #safety, #about, #contact", () => {

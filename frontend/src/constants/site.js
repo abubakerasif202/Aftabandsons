@@ -155,56 +155,18 @@ export const SAFETY_PILLARS = [
   },
 ];
 
-export const FLEET_SPECS = {
-  chassis: {
-    badge: "HEAVY SPEC LINEHAUL",
-    title: "Heavy-Duty Prime Mover & Trailer Configurations",
-    subtitle: "Engineered for Long-Haul Reliability",
-    description:
-      "High-capacity commercial configurations built for demanding Australian linehaul corridors, providing stable, reliable freight movement.",
-    specs: [
-      { label: "Configuration", value: "Prime Mover & B-Double" },
-      { label: "Transit Scope", value: "Interstate & Regional" },
-      { label: "Freight Type", value: "General & Commercial" },
-      { label: "Maintenance", value: "Scheduled Mechanical Audits" },
-    ],
-  },
-  inspection: {
-    badge: "DAILY DEPLOYMENT READINESS",
-    title: "Pre-Trip Inspection Protocols",
-    description:
-      "Rigorous pre-departure checks covering braking systems, tyres, couplings, and load restraint security before highway transit.",
-    items: [
-      "Coupling and turntable locking mechanism checks",
-      "Air brake line pressure and pneumatic safety tests",
-      "Tyre tread depth and operating pressure verification",
-      "Load restraint and tensioner security inspection",
-    ],
-  },
-  discipline: {
-    badge: "OPERATIONAL STANDARDS",
-    title: "Highway Transit Discipline",
-    description:
-      "Disciplined Australian highway operations with structured driver rest stops, transit monitoring, and point-to-point dispatch.",
-    items: [
-      "Scheduled rest stops and driver fatigue management",
-      "Point-to-point route planning and corridor tracking",
-      "Direct line operational contact throughout transit",
-    ],
-  },
-};
-
 // Subjects shown on the illustrative inspection stage. Descriptions say what the
 // equipment is; they make no claim about company practice.
-// x/y are percentage positions on IMAGES.chassis.
+// x/y are percentage positions on IMAGES.chassis. Subjects the picture does not
+// show have none and appear in the list only.
 export const INSPECTION_SUBJECTS = [
-  { id: "coupling", title: "Coupling and turntable", description: "The connection that carries and pivots the trailer on the prime mover.", x: 56, y: 44 },
-  { id: "air-brakes", title: "Air brakes", description: "Air lines and chambers that operate the brakes across the combination.", x: 40, y: 60 },
-  { id: "tyres", title: "Tyres", description: "The contact between the vehicle and the road; tread and pressure matter.", x: 70, y: 74 },
-  { id: "trailer-configurations", title: "Trailer configurations", description: "Single trailer and B-double combinations suit different freight volumes.", x: 82, y: 32 },
-  { id: "load-restraint", title: "Load restraint", description: "Straps, curtains and tensioners that hold freight in place in transit.", x: 68, y: 22 },
-  { id: "maintenance", title: "Maintenance", description: "Mechanical upkeep of the chassis, suspension and running gear.", x: 26, y: 68 },
-  { id: "highway-transit", title: "Highway transit discipline", description: "Planned routes, rest and attention on long-distance runs.", x: 16, y: 38 },
+  { id: "coupling", title: "Coupling and turntable", description: "The connection that carries and pivots the trailer on the prime mover.", x: 64, y: 37 },
+  { id: "air-brakes", title: "Air brakes", description: "Air lines and chambers that operate the brakes across the combination.", x: 30, y: 19 },
+  { id: "tyres", title: "Tyres", description: "The contact between the vehicle and the road; tread and pressure matter.", x: 50, y: 80 },
+  { id: "trailer-configurations", title: "Trailer configurations", description: "Single trailer and B-double combinations suit different freight volumes." },
+  { id: "load-restraint", title: "Load restraint", description: "Straps, curtains and tensioners that hold freight in place in transit." },
+  { id: "maintenance", title: "Maintenance", description: "Mechanical upkeep of the chassis, suspension and running gear.", x: 40, y: 60 },
+  { id: "highway-transit", title: "Highway transit discipline", description: "Planned routes, rest and attention on long-distance runs." },
 ];
 
 // City coordinates for the route map. Project them with the same function used

@@ -15,7 +15,7 @@ const Logo = () => (
     href="#home"
     data-testid="nav-logo"
     aria-label="Aftab & Sons Transport — home"
-    className="transition-transform duration-200 hover:scale-[1.02]"
+    className="inline-flex min-h-11 shrink-0 items-center"
   >
     <img
       src="/assets/logo-horizontal.webp"
@@ -108,7 +108,7 @@ const Header = () => {
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
                 data-testid={`nav-link-${sectionId}`}
-                className={`group relative whitespace-nowrap py-1 text-xs font-semibold tracking-[0.12em] 2xl:text-sm uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] ${
+                className={`group relative inline-flex min-h-11 items-center whitespace-nowrap text-xs font-semibold tracking-[0.12em] 2xl:text-sm uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] ${
                   isActive
                     ? "text-[#D4AF37]"
                     : "text-[#F5F5F5] hover:text-white"
@@ -116,7 +116,7 @@ const Header = () => {
               >
                 {item.label}
                 <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-[#D4AF37] transition-all duration-300 ${
+                  className={`absolute bottom-1 left-0 h-0.5 bg-[#D4AF37] transition-all duration-300 ${
                     isActive ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
