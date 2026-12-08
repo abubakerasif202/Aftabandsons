@@ -186,3 +186,15 @@
 @keyframes slow-push { from { transform: scale(1.06); } to { transform: scale(1); } }
 .slow-push { animation: slow-push 7s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .slow-push { animation: none; } }
+
+/* Short screens: both hero actions must stay above the mobile action bar. */
+@media (max-height: 700px) {
+    .hero-content { padding-top: 5rem; padding-bottom: 4.5rem; }
+    .hero-content .type-hero { font-size: min(clamp(4rem, 2rem + 11vw, 13rem), 18svh); }
+}
+@media (max-height: 700px) and (max-width: 639px) {
+    .hero-subline { display: none; }
+}
+@media (max-height: 500px) {
+    .hero-eyebrow, .hero-subline { display: none; }
+}

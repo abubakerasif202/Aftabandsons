@@ -33,12 +33,9 @@ const ServiceSpread = ({ service, index, onSelectService }) => {
   const isReversed = index % 2 === 1;
 
   return (
-    <a
-      href="#contact"
-      onClick={() => onSelectService?.(service.title)}
-      aria-label={`Enquire about ${service.title}`}
-      data-testid={`service-card-${service.id}`}
-      className="group grid grid-cols-1 border-t border-silver/25 focus-visible:outline-offset-[-2px] md:grid-cols-12"
+    <div
+      data-testid={`service-spread-${service.id}`}
+      className="grid grid-cols-1 border-t border-silver/25 md:grid-cols-12"
     >
       <div
         className={`relative aspect-[4/3] overflow-hidden md:col-span-7 md:aspect-[16/11] ${
@@ -66,12 +63,17 @@ const ServiceSpread = ({ service, index, onSelectService }) => {
         </span>
         <h3 className="type-sub mt-4 text-snow">{service.title}</h3>
         <p className="type-body mt-4 text-steel">{service.description}</p>
-        <span className="btn-secondary mt-8 group-hover:border-snow">
-          Enquire Now
-          <ArrowUpRight aria-hidden="true" className="h-5 w-5 text-gold" />
-        </span>
+        <a
+          href="#contact"
+          onClick={() => onSelectService?.(service.title)}
+          data-testid={`service-card-${service.id}`}
+          className="btn-secondary mt-8 text-center"
+        >
+          Enquire about {service.title}
+          <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-gold" />
+        </a>
       </div>
-    </a>
+    </div>
   );
 };
 

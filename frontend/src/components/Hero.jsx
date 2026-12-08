@@ -24,8 +24,8 @@ const Hero = () => (
       <div className="hero-image-shade absolute inset-0" />
     </div>
 
-    <div className="scene-wrap relative z-10 pb-32 pt-32 xl:pb-20">
-      <p data-testid="hero-eyebrow" className="type-label mb-5">
+    <div className="hero-content scene-wrap relative z-10 pb-32 pt-32 xl:pb-20">
+      <p data-testid="hero-eyebrow" className="hero-eyebrow type-label mb-5">
         {SITE.name}
       </p>
       <h1 data-testid="hero-headline" className="type-hero text-snow">
@@ -34,7 +34,7 @@ const Hero = () => (
         <br />
         Keeps <span className="text-brand">Moving</span>
       </h1>
-      <p data-testid="hero-subline" className="type-body mt-6 text-snow">
+      <p data-testid="hero-subline" className="hero-subline type-body mt-6 text-snow">
         {SITE.line1} Truck transport and B-double freight for Australian businesses, from
         local deliveries to interstate freight.
       </p>

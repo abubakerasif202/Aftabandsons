@@ -10,16 +10,18 @@ describe("services", () => {
     SERVICES.forEach((service, index) => {
       const card = screen.getByTestId(`service-card-${service.id}`);
       expect(card).toHaveAttribute("href", "#contact");
-      expect(card).toHaveAccessibleName(`Enquire about ${service.title}`);
-      expect(card).toHaveTextContent(service.title);
+      // Visible text is the accessible name (WCAG 2.5.3).
+      expect(card).not.toHaveAttribute("aria-label");
+      expect(card).toHaveTextContent(`Enquire about ${service.title}`);
+      const spread = screen.getByTestId(`service-spread-${service.id}`);
+      expect(spread).toHaveTextContent(service.title);
 
       const expectedIndex = String(index + 1).padStart(2, "0");
       const indexEl = screen.getByTestId(`service-index-${service.id}`);
       expect(indexEl).toHaveTextContent(expectedIndex);
 
-      const img = card.querySelector("img");
-      expect(img).toHaveAttribute("src", service.image);
-      expect(card).toHaveTextContent(service.description);
+      expect(spread.querySelector("img")).toHaveAttribute("src", service.image);
+      expect(spread).toHaveTextContent(service.description);
     });
   });
 
@@ -46,9 +48,9 @@ describe("services", () => {
     render(<Services />);
 
     SERVICES.forEach((service) => {
-      const card = screen.getByTestId(`service-card-${service.id}`);
-      const img = card.querySelector("img");
-      const title = card.querySelector("h3");
+      const spread = screen.getByTestId(`service-spread-${service.id}`);
+      const img = spread.querySelector("img");
+      const title = spread.querySelector("h3");
       expect(
         img.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
