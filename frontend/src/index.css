@@ -160,8 +160,8 @@
 }
 
 /* Keep contrast behind copy while exposing the branded truck on wide screens. */
-.hero-image-shade { background: linear-gradient(90deg, rgba(10,10,10,.97), rgba(10,10,10,.77) 43%, rgba(10,10,10,.16)); }
-@media (max-width: 767px) { .hero-image-shade { background: linear-gradient(90deg, rgba(10,10,10,.92), rgba(10,10,10,.6)); } }
+.hero-image-shade { background: linear-gradient(0deg, #0a0a0a 0%, rgba(10,10,10,.55) 32%, rgba(10,10,10,0) 62%), linear-gradient(90deg, rgba(10,10,10,.82), rgba(10,10,10,.35) 55%, rgba(10,10,10,0)); }
+@media (max-width: 767px) { .hero-image-shade { background: linear-gradient(0deg, #0a0a0a 8%, rgba(10,10,10,.86) 48%, rgba(10,10,10,.2) 82%, rgba(10,10,10,.45)); } }
 #contact input, #contact select { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) {
   .group:hover img, .group:hover, .group:focus-visible { transform: none !important; }
@@ -169,3 +169,32 @@
 
 @keyframes route-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .route-draw { stroke-dasharray: 1; animation: route-draw 1.4s ease-out both; }
+
+/* Shared scene system (docs/redesign/03-design-system.md). Reuse these in every section. */
+@layer components {
+    .scene-wrap { @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14; }
+    .type-hero { @apply font-display uppercase; font-size: clamp(4rem, 2rem + 11vw, 13rem); line-height: 0.86; }
+    .type-scene { @apply font-display uppercase; font-size: clamp(2.75rem, 1.5rem + 5.5vw, 7.5rem); line-height: 0.92; }
+    .type-sub { @apply font-display uppercase; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); line-height: 1; }
+    .type-body { font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); line-height: 1.65; max-width: 62ch; }
+    .type-label { @apply text-xs font-bold uppercase text-gold; letter-spacing: 0.2em; }
+    .btn-primary { @apply inline-flex min-h-[52px] items-center justify-center gap-3 rounded-none bg-brand px-7 py-3 font-display text-xl uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-hover; }
+    .btn-secondary { @apply inline-flex min-h-[52px] items-center justify-center gap-3 rounded-none border border-silver/50 bg-carbon/70 px-7 py-3 font-display text-xl uppercase tracking-[0.12em] text-snow transition-colors hover:border-snow; }
+}
+
+/* Slow push on stills: transform only, content never starts hidden. */
+@keyframes slow-push { from { transform: scale(1.06); } to { transform: scale(1); } }
+.slow-push { animation: slow-push 7s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .slow-push { animation: none; } }
+
+/* Short screens: both hero actions must stay above the mobile action bar. */
+@media (max-height: 700px) {
+    .hero-content { padding-top: 5rem; padding-bottom: 4.5rem; }
+    .hero-content .type-hero { font-size: min(clamp(4rem, 2rem + 11vw, 13rem), 18svh); }
+}
+@media (max-height: 700px) and (max-width: 639px) {
+    .hero-subline { display: none; }
+}
+@media (max-height: 500px) {
+    .hero-eyebrow, .hero-subline { display: none; }
+}

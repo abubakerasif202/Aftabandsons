@@ -1,6 +1,17 @@
 import { Phone, Mail, MessageCircle, ArrowUp } from "lucide-react";
 import { SITE } from "../constants/site";
 
+const LINKS = [
+  { label: "Services", href: "#services" },
+  { label: "Fleet", href: "#fleet" },
+  { label: "Routes", href: "#routes" },
+  { label: "Safety", href: "#safety" },
+  { label: "About", href: "#about" },
+  { label: "Request a Quote", href: "#contact" },
+];
+
+const CONTACT_LINK = "flex min-h-[44px] items-center gap-3 transition-colors hover:text-snow";
+
 const Footer = () => {
   const scrollToTop = () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,13 +19,16 @@ const Footer = () => {
   };
 
   return (
-    <footer
-      data-testid="site-footer"
-      className="border-t border-[#C0C0C0]/10 bg-[#0A0A0A] py-16"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
-          <div>
+    <footer data-testid="site-footer" className="bg-carbon">
+      {/* Twilight horizon: a quiet gradient and one gold line close the page. */}
+      <div
+        className="h-32 border-b border-gold/50 bg-gradient-to-b from-carbon via-graphite to-gold/20 sm:h-48"
+        aria-hidden="true"
+      />
+
+      <div className="scene-wrap py-16 sm:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-x-6 lg:gap-x-12">
+          <div className="md:col-span-5">
             <img
               src="/assets/logo-horizontal.webp"
               alt="Aftab & Sons Transport — Australia Keeps Moving"
@@ -22,31 +36,20 @@ const Footer = () => {
               height="724"
               loading="lazy"
               decoding="async"
-              className="h-auto w-[205px]"
+              className="h-auto w-[260px] sm:w-[320px]"
             />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-              {SITE.line1}
-            </p>
+            <p className="type-body mt-6 max-w-xs text-steel">{SITE.line1}</p>
           </div>
 
-          <nav aria-label="Footer" data-testid="footer-nav">
-            <p className="text-xs font-bold tracking-[0.35em] text-[#C0C0C0] uppercase">
-              Explore
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                { label: "Services", href: "#services" },
-                { label: "Fleet", href: "#fleet" },
-                { label: "Routes", href: "#routes" },
-                { label: "Safety", href: "#safety" },
-                { label: "About", href: "#about" },
-                { label: "Request a Quote", href: "#contact" },
-              ].map((item) => (
+          <nav aria-label="Footer" data-testid="footer-nav" className="md:col-span-3">
+            <p className="type-label">Explore</p>
+            <ul className="mt-4">
+              {LINKS.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
                     data-testid={`footer-link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="inline-block text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#D4AF37] hover:translate-x-1"
+                    className="inline-flex min-h-[44px] items-center text-sm text-steel transition-colors hover:text-gold"
                   >
                     {item.label}
                   </a>
@@ -55,30 +58,12 @@ const Footer = () => {
             </ul>
           </nav>
 
-          <div>
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold tracking-[0.35em] text-[#C0C0C0] uppercase">
-                Contact
-              </p>
-              <button
-                type="button"
-                onClick={scrollToTop}
-                aria-label="Back to top of page"
-                data-testid="footer-back-to-top"
-                className="group flex items-center gap-2 border border-[#C0C0C0]/20 px-3 py-1.5 text-xs font-bold tracking-wider text-[#C0C0C0] uppercase transition-all duration-200 hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                Top
-                <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
-              </button>
-            </div>
-            <ul className="mt-6 space-y-4 text-sm text-[#A1A1AA]">
+          <div className="md:col-span-4">
+            <p className="type-label">Contact</p>
+            <ul className="mt-4 text-sm text-steel">
               <li>
-                <a
-                  href={SITE.phoneHref}
-                  data-testid="footer-phone-link"
-                  className="group flex items-center gap-3 transition-colors hover:text-white"
-                >
-                  <Phone className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:scale-110" />
+                <a href={SITE.phoneHref} data-testid="footer-phone-link" className={CONTACT_LINK}>
+                  <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>{SITE.phoneDisplay}</span>
                 </a>
               </li>
@@ -88,29 +73,35 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="footer-whatsapp-link"
-                  className="group flex items-center gap-3 transition-colors hover:text-white"
+                  className={CONTACT_LINK}
                 >
-                  <MessageCircle className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:scale-110" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>WhatsApp</span>
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  data-testid="footer-email-link"
-                  className="group flex items-center gap-3 transition-colors hover:text-white"
-                >
-                  <Mail className="h-4 w-4 text-[#D4AF37] transition-transform duration-200 group-hover:scale-110" />
-                  <span>{SITE.email}</span>
+                <a href={`mailto:${SITE.email}`} data-testid="footer-email-link" className={CONTACT_LINK}>
+                  <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="min-w-0 break-all">{SITE.email}</span>
                 </a>
               </li>
             </ul>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top of page"
+              data-testid="footer-back-to-top"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 border border-silver/30 px-4 text-xs font-bold uppercase tracking-[0.2em] text-silver transition-colors hover:border-gold hover:text-gold"
+            >
+              Top
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-[#C0C0C0]/10 pt-8 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-silver/20 pt-8 sm:flex-row sm:items-center">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <p className="text-xs tracking-[0.25em] text-[#A1A1AA] uppercase">
+            <p className="text-xs uppercase tracking-[0.2em] text-steel">
               &copy; {new Date().getFullYear()} {SITE.name}
             </p>
             <a
@@ -119,7 +110,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               aria-label="AB Digital Solutions"
               data-testid="footer-developer-link"
-              className="inline-flex w-[155px] items-center opacity-85 transition duration-300 hover:scale-[1.01] hover:opacity-100 hover:brightness-110 focus-visible:outline-[#D4AF37] sm:w-[200px]"
+              className="inline-flex min-h-[44px] w-[155px] items-center opacity-85 transition-opacity hover:opacity-100 sm:w-[200px]"
             >
               <img
                 src="/assets/ab-digital-solutions-footer.webp"
@@ -132,9 +123,7 @@ const Footer = () => {
               />
             </a>
           </div>
-          <p className="font-display text-sm tracking-[0.3em] text-[#D4AF37] uppercase">
-            {SITE.tagline}
-          </p>
+          <p className="font-display text-base uppercase tracking-[0.3em] text-gold">{SITE.tagline}</p>
         </div>
       </div>
     </footer>
