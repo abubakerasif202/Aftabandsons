@@ -38,6 +38,7 @@ const redHatMono = localFont({
   weight: '400 500',
   style: 'normal',
   variable: '--font-red-hat-mono',
+  preload: false,
   display: 'swap',
 });
 

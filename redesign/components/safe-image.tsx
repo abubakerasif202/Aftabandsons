@@ -7,11 +7,13 @@ import { cn } from '@/lib/utils';
 const staticCinemaPosters = new Set([
   '/assets/cinema/cinema-aerial-convoy.jpg',
   '/assets/cinema/cinema-chrome-grille.jpg',
+  '/assets/aistudio/fleet-local_e2685acf.jpg',
 ]);
 const posterWidths = [430, 860, 1376];
 
 interface SafeImageProps extends Omit<ImageProps, 'onError'> {
   fallbackLabel?: string;
+  portraitWidths?: readonly number[];
 }
 
 export function SafeImage({
@@ -19,6 +21,7 @@ export function SafeImage({
   alt,
   className,
   fallbackLabel,
+  portraitWidths,
   ...props
 }: SafeImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -43,7 +46,7 @@ export function SafeImage({
 
   if (props.fill && staticCinemaPosters.has(srcKey)) {
     const base = srcKey.slice(0, -4);
-    return (
+    const image = (
       // These first-party posters ship as responsive WebP files.
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -59,6 +62,16 @@ export function SafeImage({
         onError={() => setFailedSrc(srcKey)}
       />
     );
+    return portraitWidths ? (
+      <picture>
+        <source
+          media="(max-width: 639px) and (orientation: portrait)"
+          srcSet={portraitWidths.map((width) => `${base}-portrait-${width}.webp ${width}w`).join(', ')}
+          sizes={props.sizes ?? '100vw'}
+        />
+        {image}
+      </picture>
+    ) : image;
   }
 
   return (

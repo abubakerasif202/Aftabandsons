@@ -27,6 +27,7 @@ export function ServicesExperience() {
             alt="Aftab & Sons Transport prime movers staged at a commercial Australian distribution dock"
             fill
             priority
+            portraitWidths={[430, 480]}
             sizes="100vw"
             className="object-cover object-center brightness-[1.02]"
             fallbackLabel="Commercial Transport Services"
