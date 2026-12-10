@@ -32,6 +32,10 @@ export function SiteHeader() {
   const [dropdownOpenForPath, setDropdownOpenForPath] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const menuPanel = useRef<HTMLDivElement>(null);
+  const closeMenuButton = useRef<HTMLButtonElement>(null);
+
   const mobileMenuOpen = openForPath === pathname;
   const companyOpen = dropdownOpenForPath === pathname;
 
@@ -63,6 +67,33 @@ export function SiteHeader() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    const panel = menuPanel.current;
+    const trigger = menuTrigger.current;
+    if (!mobileMenuOpen || !panel) return;
+
+    closeMenuButton.current?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const targets = panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+
+    panel.addEventListener('keydown', trapFocus);
+    return () => {
+      panel.removeEventListener('keydown', trapFocus);
+      if (panel.contains(document.activeElement)) trigger?.focus({ preventScroll: true });
+    };
+  }, [mobileMenuOpen]);
 
   const isCompanyActive = MORE_LINKS.some((item) => pathname.startsWith(item.href));
 
@@ -233,6 +264,7 @@ export function SiteHeader() {
 
             <button
               type="button"
+              ref={menuTrigger}
               onClick={() => setOpenForPath(pathname)}
               className="xl:hidden inline-flex items-center justify-center w-11 h-11 bg-primary hover:bg-primary-hover text-on-primary rounded-sm transition-colors"
               aria-label="Open Navigation Menu"
@@ -252,6 +284,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
+            ref={menuPanel}
             role="dialog"
             aria-modal="true"
             aria-label="Site Navigation Menu"
@@ -268,6 +301,7 @@ export function SiteHeader() {
               />
               <button
                 type="button"
+                ref={closeMenuButton}
                 onClick={() => setOpenForPath(null)}
                 className="w-11 h-11 bg-surface-container border border-outline-variant rounded-sm text-on-surface flex items-center justify-center hover:border-accent transition-colors"
                 aria-label="Close Navigation Menu"

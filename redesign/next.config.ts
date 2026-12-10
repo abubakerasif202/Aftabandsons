@@ -15,7 +15,23 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   transpilePackages: ['motion', 'three', '@react-three/fiber', '@react-three/drei'],
   async headers() {
+    const scripts = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+    const policy = [
+      "default-src 'self'",
+      `script-src 'self' 'unsafe-inline'${scripts} https://www.googletagmanager.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https://www.google-analytics.com",
+      "font-src 'self'",
+      "connect-src 'self' blob: https://*.google-analytics.com https://www.googletagmanager.com",
+      "media-src 'self' blob:",
+      "worker-src 'self' blob:",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+    ].join('; ');
     const baseHeaders = [
+      { key: 'Content-Security-Policy', value: policy },
       { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

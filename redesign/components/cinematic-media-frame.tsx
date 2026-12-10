@@ -75,7 +75,7 @@ export function CinematicMediaFrame({
     <div
       ref={frameRef}
       className={cn(
-        'relative w-full overflow-hidden rounded-sm border border-outline-variant bg-surface-container-lowest',
+        'relative w-full overflow-hidden bg-surface-container-lowest cinema-reveal',
         aspectClassName,
         className
       )}

@@ -93,3 +93,27 @@
     animation: none !important;
   }
 }
+
+/* The frame supplies the reveal; the inner GSAP layer supplies parallax. */
+.cinema-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgb(7 9 12 / 24%), transparent 32%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cinema-reveal {
+      animation: cinema-aperture linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@keyframes cinema-aperture {
+  from { clip-path: inset(0 3% 15% 3%); }
+  to { clip-path: inset(0); }
+}

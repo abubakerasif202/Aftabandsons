@@ -234,7 +234,10 @@ export async function processQuoteSubmission(
   }
 
   // 2. Rate limiting per client IP
-  const rateCheck = await store.checkRateLimit(clientKey, nowMs, maxRequests, rateWindowMs);
+  const clientLimit = await store.checkRateLimit(clientKey, nowMs, maxRequests, rateWindowMs);
+  const rateCheck = clientLimit.allowed && store.isDistributed
+    ? await store.checkRateLimit('all-enquiries', nowMs, 120, rateWindowMs)
+    : clientLimit;
   if (!rateCheck.allowed) {
     return {
       status: 429,

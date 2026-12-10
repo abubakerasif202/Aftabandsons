@@ -55,7 +55,7 @@ export default function SafetyPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 relative aspect-[16/10] rounded-sm overflow-hidden border border-outline-variant">
+          <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden">
             <SafeImage
               src={MEDIA.cinemaWorkshopInspection}
               alt="Technician conducting a pre-trip air brake and fifth-wheel inspection on an Aftab & Sons prime mover"

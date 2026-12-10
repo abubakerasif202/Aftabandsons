@@ -1,19 +1,25 @@
+import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 import { NextRequest, NextResponse } from 'next/server';
 import { MAX_QUOTE_BODY_BYTES } from '@/lib/quote-validation';
 import { processQuoteSubmission } from '@/lib/quote-service';
 
 function extractClientKey(req: NextRequest): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const firstIp = forwarded.split(',')[0]?.trim();
-    if (firstIp) return firstIp;
-  }
-  const realIp = req.headers.get('x-real-ip')?.trim();
-  if (realIp) return realIp;
-  return 'unknown-client';
+  const forwarded = process.env.VERCEL === '1'
+    ? req.headers.get('x-vercel-forwarded-for')
+    : null;
+  const ip = forwarded?.split(',')[0]?.trim() ?? '';
+  return isIP(ip) ? createHash('sha256').update(ip).digest('hex') : 'unknown-client';
 }
 
 export async function POST(req: NextRequest) {
+  if (req.headers.get('sec-fetch-site') === 'cross-site') {
+    return NextResponse.json({ delivered: false, error: 'Cross-site submissions are unavailable.' }, { status: 403 });
+  }
+  if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return NextResponse.json({ delivered: false, error: 'Expected a JSON enquiry.' }, { status: 415 });
+  }
+
   try {
     const contentLengthHeader = req.headers.get('content-length');
     if (contentLengthHeader) {
@@ -66,7 +72,7 @@ export async function POST(req: NextRequest) {
         error:
           'Unable to process enquiry request. Please call +61 448 747 518 or email admin@aftabandsons.com.au directly.',
       },
-      { status: 500 }
+      { status: 503 }
     );
   }
 }
