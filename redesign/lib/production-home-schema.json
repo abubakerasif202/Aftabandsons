@@ -1,0 +1,87 @@
+{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.aftabandsons.com.au/#website",
+            "url": "https://www.aftabandsons.com.au/",
+            "name": "Aftab & Sons Transport",
+            "description": "Australian heavy road transport and interstate linehaul freight services.",
+            "inLanguage": "en-AU"
+          },
+          {
+            "@type": ["Organization", "LocalBusiness"],
+            "@id": "https://www.aftabandsons.com.au/#organization",
+            "name": "Aftab & Sons Transport",
+            "alternateName": "Aftab & Sons",
+            "url": "https://www.aftabandsons.com.au/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.aftabandsons.com.au/#logo",
+              "url": "https://www.aftabandsons.com.au/assets/logo-horizontal.webp",
+              "caption": "Aftab & Sons Transport Logo"
+            },
+            "image": "https://www.aftabandsons.com.au/assets/fleet-convoy.jpg",
+            "telephone": "+61448747518",
+            "email": "admin@aftabandsons.com.au",
+            "slogan": "Australia Keeps Moving",
+            "description": "Aftab & Sons Transport provides commercial truck transport, B-double freight, local deliveries and interstate freight across Australia.",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Australia"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+61448747518",
+                "contactType": "customer service",
+                "email": "admin@aftabandsons.com.au",
+                "areaServed": "AU",
+                "availableLanguage": ["en"]
+              }
+            ],
+            "knowsAbout": [
+              "Heavy Road Freight",
+              "B-Double Transport",
+              "Interstate Linehaul",
+              "Commercial Freight Distribution"
+            ]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://www.aftabandsons.com.au/#service-truck-transport",
+            "name": "Truck Transport",
+            "serviceType": "Road Freight Transport",
+            "provider": { "@id": "https://www.aftabandsons.com.au/#organization" },
+            "areaServed": { "@type": "Country", "name": "Australia" },
+            "description": "Prime-mover transport for commercial freight from pickup through delivery."
+          },
+          {
+            "@type": "Service",
+            "@id": "https://www.aftabandsons.com.au/#service-b-double-freight",
+            "name": "B-Double Freight",
+            "serviceType": "High-Capacity Freight Transport",
+            "provider": { "@id": "https://www.aftabandsons.com.au/#organization" },
+            "areaServed": { "@type": "Country", "name": "Australia" },
+            "description": "B-double combinations for high-volume freight and Australian linehaul work."
+          },
+          {
+            "@type": "Service",
+            "@id": "https://www.aftabandsons.com.au/#service-local-deliveries",
+            "name": "Local Deliveries",
+            "serviceType": "Metropolitan Freight Distribution",
+            "provider": { "@id": "https://www.aftabandsons.com.au/#organization" },
+            "areaServed": { "@type": "Country", "name": "Australia" },
+            "description": "Local delivery transport for businesses moving commercial freight."
+          },
+          {
+            "@type": "Service",
+            "@id": "https://www.aftabandsons.com.au/#service-interstate-freight",
+            "name": "Interstate Freight",
+            "serviceType": "Interstate Road Transport",
+            "provider": { "@id": "https://www.aftabandsons.com.au/#organization" },
+            "areaServed": { "@type": "Country", "name": "Australia" },
+            "description": "Long-haul interstate transport for business freight across Australian roads."
+          }
+        ]
+      }

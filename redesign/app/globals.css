@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-primary: #C81010;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #A60D0D;
+  --color-primary-container: #3B0808;
+  --color-on-primary-container: #FFDAD5;
+  --color-accent: #D4AF37;
+  --color-on-accent: #080A0C;
+  --color-amber: #F0B452;
+  --color-on-amber: #080A0C;
+  --color-chrome: #C8D0D8;
+  --color-surface: #0B0E12;
+  --color-surface-dim: #07090C;
+  --color-surface-container-lowest: #090C10;
+  --color-surface-container-low: #13181F;
+  --color-surface-container: #1A2029;
+  --color-surface-container-high: #232A35;
+  --color-surface-container-highest: #2E3644;
+  --color-on-surface: #F7F8FA;
+  --color-on-surface-variant: #C4CCD4;
+  --color-outline: #525B68;
+  --color-outline-variant: #2A313C;
+  --color-success: #2E9E5B;
+  --color-on-success: #071E10;
+  --color-warning: #F0B452;
+  --color-on-warning: #080A0C;
+  --color-error: #E5484D;
+  --color-on-error: #181818;
+  --color-scrim: #06080B;
+
+  --font-display: var(--font-barlow-condensed), sans-serif;
+  --font-headline: var(--font-barlow-condensed), sans-serif;
+  --font-title: var(--font-manrope), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-label: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-red-hat-mono), monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0E12;
+    color: #F7F8FA;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    background-color: #0B0E12;
+    color: #F7F8FA;
+    font-family: var(--font-manrope), sans-serif;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes routePulse {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route {
+  stroke-dasharray: 12 8;
+  animation: routePulse 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-route {
+    animation: none !important;
+  }
+}

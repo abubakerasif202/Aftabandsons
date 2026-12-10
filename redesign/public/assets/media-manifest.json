@@ -1,0 +1,72 @@
+{
+  "company": "Aftab & Sons Transport",
+  "auditDate": "2026-12-09",
+  "phase": "Phase 4 Cinematic Masterpiece & Final Engineering",
+  "assetDirectories": [
+    "/public/assets/aistudio/",
+    "/public/assets/cinema/",
+    "/public/assets/videos/",
+    "/public/assets/posters/",
+    "/public/assets/models/",
+    "/public/assets/textures/",
+    "/public/assets/environment/"
+  ],
+  "authenticCompanyAssets": [
+    "/assets/aistudio/logo-horizontal_0a1fa0f1.webp",
+    "/assets/aistudio/logo-icon_a844f4e6.png",
+    "/assets/aistudio/favicon_a844f4e6.png",
+    "/assets/aistudio/ab-digital-solutions-footer_31d5c1dc.webp",
+    "/assets/aistudio/owner-1_bda4f1dd.webp",
+    "/assets/aistudio/owner-2_10d742bb.webp"
+  ],
+  "generatedBrandVisuals": [
+    "/assets/aistudio/fleet-interstate_2c73655c.jpg",
+    "/assets/aistudio/fleet-convoy_36004b0a.jpg",
+    "/assets/aistudio/fleet-local_e2685acf.jpg",
+    "/assets/aistudio/brand-board_5802fbd0.jpg",
+    "/assets/cinema/mobile-hero-convoy.jpg",
+    "/assets/cinema/cinema-chrome-grille.jpg",
+    "/assets/cinema/cinema-wheels-motion.jpg",
+    "/assets/cinema/cinema-aerial-convoy.jpg",
+    "/assets/cinema/cinema-workshop-inspection.jpg",
+    "/assets/cinema/cinema-sunset-horizon.jpg"
+  ],
+  "pendingProductionMediaTargets": [
+    {
+      "slot": "heroHighwaySunriseMp4",
+      "expectedPath": "/public/assets/videos/hero-highway-sunrise.mp4",
+      "active": false,
+      "fallback": "/assets/aistudio/fleet-convoy_36004b0a.jpg"
+    },
+    {
+      "slot": "heroHighwaySunriseWebm",
+      "expectedPath": "/public/assets/videos/hero-highway-sunrise.webm",
+      "active": false,
+      "fallback": "/assets/aistudio/fleet-convoy_36004b0a.jpg"
+    },
+    {
+      "slot": "fleetDetailCinematicMp4",
+      "expectedPath": "/public/assets/videos/fleet-detail-cinematic.mp4",
+      "active": false,
+      "fallback": "/assets/cinema/cinema-chrome-grille.jpg"
+    },
+    {
+      "slot": "interstateAerialMp4",
+      "expectedPath": "/public/assets/videos/interstate-aerial.mp4",
+      "active": false,
+      "fallback": "/assets/cinema/cinema-aerial-convoy.jpg"
+    },
+    {
+      "slot": "fleetMaintenanceCinematicMp4",
+      "expectedPath": "/public/assets/videos/fleet-maintenance-cinematic.mp4",
+      "active": false,
+      "fallback": "/assets/cinema/cinema-workshop-inspection.jpg"
+    },
+    {
+      "slot": "truckModelGlb",
+      "expectedPath": "/public/assets/models/aftab-bdouble-kenworth.glb",
+      "active": false,
+      "fallback": "Photographic Fleet Inspection Studio + Optional Technical 3D Schematic Preview"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image, { type ImageProps } from 'next/image';
+import { cn } from '@/lib/utils';
+
+interface SafeImageProps extends Omit<ImageProps, 'onError'> {
+  fallbackLabel?: string;
+}
+
+export function SafeImage({
+  src,
+  alt,
+  className,
+  fallbackLabel,
+  ...props
+}: SafeImageProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const srcKey = typeof src === 'string' ? src : '';
+  const hasError = failedSrc === srcKey && srcKey.length > 0;
+
+  if (hasError) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={cn(
+          'flex items-center justify-center bg-surface-container border border-outline-variant/60 text-chrome font-mono text-xs uppercase tracking-widest px-4 text-center',
+          props.fill ? 'absolute inset-0 w-full h-full' : '',
+          className
+        )}
+      >
+        <span>{fallbackLabel || alt}</span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      className={className}
+      onError={() => setFailedSrc(srcKey)}
+      {...props}
+    />
+  );
+}
