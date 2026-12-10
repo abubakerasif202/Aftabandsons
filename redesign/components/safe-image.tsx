@@ -4,6 +4,12 @@ import React, { useState } from 'react';
 import Image, { type ImageProps } from 'next/image';
 import { cn } from '@/lib/utils';
 
+const staticCinemaPosters = new Set([
+  '/assets/cinema/cinema-aerial-convoy.jpg',
+  '/assets/cinema/cinema-chrome-grille.jpg',
+]);
+const posterWidths = [430, 860, 1376];
+
 interface SafeImageProps extends Omit<ImageProps, 'onError'> {
   fallbackLabel?: string;
 }
@@ -32,6 +38,26 @@ export function SafeImage({
       >
         <span>{fallbackLabel || alt}</span>
       </div>
+    );
+  }
+
+  if (props.fill && staticCinemaPosters.has(srcKey)) {
+    const base = srcKey.slice(0, -4);
+    return (
+      // These first-party posters ship as responsive WebP files.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`${base}-860.webp`}
+        srcSet={posterWidths.map((width) => `${base}-${width}.webp ${width}w`).join(', ')}
+        sizes={props.sizes ?? '100vw'}
+        alt={alt}
+        className={cn('absolute inset-0 h-full w-full', className)}
+        style={props.style}
+        fetchPriority={props.priority ? 'high' : undefined}
+        loading={props.priority ? 'eager' : props.loading ?? 'lazy'}
+        decoding="async"
+        onError={() => setFailedSrc(srcKey)}
+      />
     );
   }
 
