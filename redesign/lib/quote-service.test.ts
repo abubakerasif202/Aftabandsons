@@ -497,3 +497,36 @@ test('an interrupted acknowledgement blocks a second dispatch', async () => {
   assert.equal(retry.body.deliveryMode, 'delivery_uncertain');
   assert.equal(calls, 1);
 });
+
+test('server-side Web3Forms relay sends the documented shape and accepts a mock acknowledgement', async () => {
+  const oldKey = process.env.WEB3FORMS_ACCESS_KEY;
+  const sandboxKey = 'synthetic-web3forms-key';
+  process.env.WEB3FORMS_ACCESS_KEY = sandboxKey;
+
+  try {
+    let calls = 0;
+    const result = await processQuoteSubmission(JSON.stringify({
+      ...VALID_PAYLOAD,
+      name: 'Synthetic Enquiry',
+      email: 'enquiry@example.test',
+      phone: '0491 570 006',
+    }), '198.51.100.45', freshDeps({
+      fetchImpl: async (input, init) => {
+        calls++;
+        assert.equal(String(input), 'https://api.web3forms.com/submit');
+        assert.equal(new Headers(init?.headers).get('accept'), 'application/json');
+        const fields = JSON.parse(String(init?.body));
+        assert.equal(fields.access_key, sandboxKey);
+        assert.equal(fields.email, 'enquiry@example.test');
+        assert.match(fields.subject, /Freight enquiry AS-/);
+        return Response.json({ success: true, body: { message: 'Synthetic acceptance' } });
+      },
+    }));
+    assert.equal(calls, 1);
+    assert.equal(result.body.delivered, true);
+    assert.doesNotMatch(JSON.stringify(result), /synthetic-web3forms-key/);
+  } finally {
+    if (oldKey === undefined) delete process.env.WEB3FORMS_ACCESS_KEY;
+    else process.env.WEB3FORMS_ACCESS_KEY = oldKey;
+  }
+});
