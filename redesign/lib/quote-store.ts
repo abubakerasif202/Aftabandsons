@@ -283,8 +283,8 @@ let cachedDistributedStore: UpstashRestQuoteStore | null = null;
 let cachedDistributedConfigKey = '';
 
 export function resolveDefaultCoordinationStore(): QuoteCoordinationStore {
-  const url = process.env.QUOTE_IDEMPOTENCY_REDIS_URL?.trim() ?? '';
-  const token = process.env.QUOTE_IDEMPOTENCY_REDIS_TOKEN?.trim() ?? '';
+  const url = process.env.QUOTE_IDEMPOTENCY_REDIS_URL?.trim() || process.env.UPSTASH_REDIS_REST_URL?.trim() || '';
+  const token = process.env.QUOTE_IDEMPOTENCY_REDIS_TOKEN?.trim() || process.env.UPSTASH_REDIS_REST_TOKEN?.trim() || '';
 
   if (url && token) {
     try {
