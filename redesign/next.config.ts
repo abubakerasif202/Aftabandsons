@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://www.google-analytics.com",
       "font-src 'self'",
-      "connect-src 'self' blob: https://*.google-analytics.com https://www.googletagmanager.com",
+      "connect-src 'self' blob: https://api.web3forms.com https://*.google-analytics.com https://www.googletagmanager.com",
       "media-src 'self' blob:",
       "worker-src 'self' blob:",
       "object-src 'none'",

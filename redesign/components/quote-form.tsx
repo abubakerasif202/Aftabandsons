@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Send,
   CheckCircle2,
@@ -15,7 +15,6 @@ import {
   buildMailtoQuoteUrl,
   buildWhatsAppQuoteUrl,
   formatReferenceId,
-  shouldClearQuoteForm,
   validateQuotePayload,
 } from '@/lib/quote-validation';
 
@@ -60,7 +59,6 @@ export function QuoteFormSection({
   );
   const [dispatchActions, setDispatchActions] = useState<FallbackDispatchActions | null>(null);
 
-  const draft = useRef<{ payload: string; key: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,54 +85,37 @@ export function QuoteFormSection({
     }
 
     const normalized = validation.normalized;
-    const payload = JSON.stringify(normalized);
-    if (draft.current?.payload !== payload) {
-      draft.current = { payload, key: crypto.randomUUID() };
-    }
-    const draftIdempotencyKey = draft.current.key;
-
     setSubmitting(true);
     setStatusType('idle');
     setStatusMessage('Sending enquiry to Aftab & Sons dispatch...');
 
     try {
-      const res = await fetch('/api/quote', {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+      if (!accessKey) throw new Error('Web3Forms is unconfigured');
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Idempotency-Key': draftIdempotencyKey,
-        },
-        body: JSON.stringify({ ...normalized, website }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          access_key: accessKey,
+          ...normalized,
+          message: normalized.details,
+          botcheck: website,
+          subject: 'New Freight Quote Enquiry',
+          from_name: 'Aftab & Sons Transport Website',
+        }),
       });
 
-      let data: Record<string, unknown> = {};
-      try {
-        data = (await res.json()) as Record<string, unknown>;
-      } catch {
-        data = {};
-      }
+      const result = await res.json().catch(() => null);
 
-      const referenceId =
-        typeof data.referenceId === 'string' ? data.referenceId : formatReferenceId();
-      const whatsappUrl =
-        typeof data.whatsappUrl === 'string'
-          ? data.whatsappUrl
-          : buildWhatsAppQuoteUrl(referenceId, normalized);
-      const mailtoUrl =
-        typeof data.mailtoUrl === 'string'
-          ? data.mailtoUrl
-          : buildMailtoQuoteUrl(referenceId, normalized);
-      const delivered = data.delivered === true;
-      const deliveryMode = typeof data.deliveryMode === 'string' ? data.deliveryMode : undefined;
+      const referenceId = formatReferenceId();
+      const whatsappUrl = buildWhatsAppQuoteUrl(referenceId, normalized);
+      const mailtoUrl = buildMailtoQuoteUrl(referenceId, normalized);
+      const delivered = res.ok && result?.success === true;
 
-      if (res.ok && shouldClearQuoteForm({ delivered, deliveryMode })) {
-        draft.current = null;
+      if (res.ok && delivered) {
         setStatusType('dispatched');
-        setStatusMessage(
-          typeof data.message === 'string'
-            ? data.message
-            : `Enquiry ${referenceId} has been delivered to Aftab & Sons dispatch.`
-        );
+        setStatusMessage(`Enquiry ${referenceId} was accepted by Web3Forms.`);
         setDispatchActions({
           referenceId,
           delivered: true,
@@ -142,10 +123,10 @@ export function QuoteFormSection({
           delivery: normalized.delivery,
           whatsappUrl,
           mailtoUrl,
-          statusLabel: 'Delivered to Dispatch',
+          statusLabel: 'Accepted by Web3Forms',
         });
 
-        // Clear inputs ONLY after confirmed server-side delivery
+        // Clear inputs ONLY after Web3Forms accepts the enquiry
         setName('');
         setEmail('');
         setPhone('');
@@ -159,37 +140,17 @@ export function QuoteFormSection({
         return;
       }
 
-      // Unsuccessful / unconfigured / provider-rejected / uncertain / duplicate / rate-limited:
-      // preserve every customer input verbatim
       setStatusType('error');
-      setStatusMessage(
-        typeof data.error === 'string'
-          ? data.error
-          : 'Your enquiry could not be delivered automatically. Your details are still filled in below — use WhatsApp, Email, or Phone to dispatch immediately.'
-      );
-
-      if (res.status !== 400 && res.status !== 413) {
-        const statusLabel =
-          deliveryMode === 'duplicate_blocked'
-            ? 'Already Submitted · Direct Follow-Up Ready'
-            : deliveryMode === 'submission_in_progress'
-            ? 'Dispatch In Progress · Avoid Duplicate Send'
-            : deliveryMode === 'delivery_uncertain' || deliveryMode === 'webhook_timeout'
-            ? 'Delivery Unconfirmed · Verify Directly Below'
-            : deliveryMode === 'provider_rejected'
-            ? 'Provider Declined · Send Directly Below'
-            : 'Not Sent Automatically · Send Directly Below';
-
-        setDispatchActions({
-          referenceId,
-          delivered: false,
-          pickup: normalized.pickup,
-          delivery: normalized.delivery,
-          whatsappUrl,
-          mailtoUrl,
-          statusLabel,
-        });
-      }
+      setStatusMessage('Web3Forms did not confirm your enquiry. Your details are still filled in below.');
+      setDispatchActions({
+        referenceId,
+        delivered: false,
+        pickup: normalized.pickup,
+        delivery: normalized.delivery,
+        whatsappUrl,
+        mailtoUrl,
+        statusLabel: 'Delivery Unconfirmed',
+      });
     } catch {
       // Network failure: preserve all customer inputs and offer instant direct escalation
       const fallbackRef = formatReferenceId();
