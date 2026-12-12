@@ -4,7 +4,6 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "env": {
-    "ALLOW_INDEXING": "false",
     "NEXT_PUBLIC_SITE_URL": "https://www.aftabandsons.com.au"
   }
 }
